@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>프로젝트 구성도</title>
+<style>
+:root {
+  --bg: #ffffff; --text: #1f2937; --muted: #6b7280; --line: #d1d5db;
+  --box: #f8fafc; --accent: #346aff; --accent-bg: #eef3ff;
+  --ext: #fff7e6; --ext-line: #d97706; --pub: #ecfdf3; --pub-line: #16a34a;
+  --soft: #f3f4f6;
+}
+:root[data-theme="dark"] {
+  --bg: #11141a; --text: #e5e7eb; --muted: #9ca3af; --line: #3b4252;
+  --box: #1a1f28; --accent: #7aa2ff; --accent-bg: #1c2740;
+  --ext: #33260f; --ext-line: #f59e0b; --pub: #0f2a1b; --pub-line: #4ade80;
+  --soft: #1f2530;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11141a; --text: #e5e7eb; --muted: #9ca3af; --line: #3b4252;
+    --box: #1a1f28; --accent: #7aa2ff; --accent-bg: #1c2740;
+    --ext: #33260f; --ext-line: #f59e0b; --pub: #0f2a1b; --pub-line: #4ade80;
+    --soft: #1f2530;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.65 system-ui, "Malgun Gothic", sans-serif; }
+main { max-width: 1040px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 26px; margin: 0 0 6px; letter-spacing: -0.5px; }
+h2 { font-size: 18px; margin: 44px 0 6px; }
+.lead { color: var(--muted); margin: 0 0 18px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+.chips li { background: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; font-size: 13px; }
+figure { margin: 10px 0 0; }
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+svg { display: block; width: 100%; min-width: 680px; height: auto; color: var(--text); font-family: inherit; }
+figcaption { color: var(--muted); font-size: 13.5px; margin-top: 8px; }
+.zone { fill: none; stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 6 5; }
+.zone-pub { stroke: var(--pub-line); }
+.box { fill: var(--box); stroke: var(--line); stroke-width: 1.4; }
+.box.main { fill: var(--accent-bg); stroke: var(--accent); }
+.box.ext { fill: var(--ext); stroke: var(--ext-line); }
+.box.pub { fill: var(--pub); stroke: var(--pub-line); }
+.box.dash { stroke-dasharray: 5 4; }
+.arrow { stroke: currentColor; stroke-width: 1.6; fill: none; }
+.t { fill: currentColor; font-size: 13px; }
+.tb { fill: currentColor; font-size: 14px; font-weight: 700; }
+.ts { fill: var(--muted); font-size: 12px; }
+.tz { fill: var(--muted); font-size: 12.5px; font-weight: 700; }
+.lbl { fill: var(--muted); font-size: 11.5px; }
+.rules { padding-left: 20px; margin: 10px 0 0; }
+.rules li { margin: 6px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>복래 집사템 · 프로젝트 구성도</h1>
+  <p class="lead">쿠팡 파트너스 API와 AI(RAG·Agent)를 묶은 개인용 관리 도구와, 거기서 골라 만든 정적 공개 페이지.</p>
+  <ul class="chips" aria-label="사용 기술">
+    <li>Python · FastAPI</li><li>LangGraph</li><li>OpenAI (gpt-4o-mini · 임베딩)</li>
+    <li>PostgreSQL + pgvector</li><li>SQLAlchemy (asyncpg)</li><li>Vue 3 · Vite</li><li>Docker Compose</li><li>Netlify</li>
+  </ul>
+
+  <h2>1. 전체 구성: 관리는 내 컴퓨터, 공개는 파일 몇 개</h2>
+  <figure>
+    <div class="scroll">
+    <svg viewBox="0 0 960 660" role="img" aria-label="내 컴퓨터의 관리 도구가 쿠팡 API와 OpenAI를 호출하고, 고른 상품은 정적 파일로 빌드되어 Netlify로 올라가며, 방문자가 누르면 내 파트너스 링크로 쿠팡에 이동한다">
+      <defs>
+        <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker>
+      </defs>
+
+      <rect class="zone" x="16" y="16" width="640" height="452" rx="12"/>
+      <text class="tz" x="32" y="40">내 컴퓨터 — 관리용 (로그인 없음, 외부에 공개하지 않음)</text>
+
+      <rect class="box main" x="40" y="70" width="190" height="84" rx="10"/>
+      <text class="tb" x="135" y="100" text-anchor="middle">Vue 3 관리 화면</text>
+      <text class="ts" x="135" y="120" text-anchor="middle">Vite 개발 서버 :5173</text>
+      <text class="ts" x="135" y="138" text-anchor="middle">베스트 · 골드박스 · 내 주제</text>
+
+      <rect class="box main" x="290" y="70" width="190" height="84" rx="10"/>
+      <text class="tb" x="385" y="100" text-anchor="middle">FastAPI 서버 :8000</text>
+      <text class="ts" x="385" y="120" text-anchor="middle">라우터 · 도구 · 서비스</text>
+      <text class="ts" x="385" y="138" text-anchor="middle">키는 .env 에만 보관</text>
+
+      <rect class="box" x="290" y="190" width="190" height="60" rx="10"/>
+      <text class="tb" x="385" y="215" text-anchor="middle">Agent (LangGraph)</text>
+      <text class="ts" x="385" y="234" text-anchor="middle">GPT가 도구를 골라 실행</text>
+
+      <rect class="box" x="290" y="280" width="190" height="60" rx="10"/>
+      <text class="tb" x="385" y="305" text-anchor="middle">RAG 검색</text>
+      <text class="ts" x="385" y="324" text-anchor="middle">노하우 문서 → 벡터 검색</text>
+
+      <rect class="box" x="520" y="190" width="116" height="150" rx="10"/>
+      <text class="tb" x="578" y="220" text-anchor="middle">PostgreSQL</text>
+      <text class="t" x="578" y="238" text-anchor="middle">+ pgvector</text>
+      <text class="ts" x="578" y="258" text-anchor="middle">Docker :5433</text>
+      <text class="ts" x="578" y="286" text-anchor="middle">지식 문서</text>
+      <text class="ts" x="578" y="304" text-anchor="middle">질문 · 도구 기록</text>
+
+      <rect class="box" x="40" y="200" width="190" height="60" rx="10"/>
+      <text class="tb" x="135" y="226" text-anchor="middle">public_topics.json</text>
+      <text class="ts" x="135" y="245" text-anchor="middle">내 픽 · 코멘트 · 검색어</text>
+
+      <rect class="box pub" x="40" y="300" width="190" height="80" rx="10"/>
+      <text class="tb" x="135" y="326" text-anchor="middle">dist-static/</text>
+      <text class="ts" x="135" y="346" text-anchor="middle">index.html · assets</text>
+      <text class="ts" x="135" y="364" text-anchor="middle">topics.json</text>
+
+      <rect class="box ext" x="700" y="70" width="240" height="84" rx="10"/>
+      <text class="tb" x="820" y="98" text-anchor="middle">쿠팡 파트너스 API</text>
+      <text class="ts" x="820" y="118" text-anchor="middle">베스트 · 검색 · 골드박스 · 딥링크</text>
+      <text class="ts" x="820" y="136" text-anchor="middle">HMAC 서명으로 호출</text>
+
+      <rect class="box ext" x="700" y="190" width="240" height="84" rx="10"/>
+      <text class="tb" x="820" y="218" text-anchor="middle">OpenAI</text>
+      <text class="ts" x="820" y="238" text-anchor="middle">GPT: 도구 선택 · 글쓰기</text>
+      <text class="ts" x="820" y="256" text-anchor="middle">임베딩: 문서 검색</text>
+
+      <path class="arrow" d="M230 112 H288" marker-end="url(#a1)"/>
+      <text class="lbl" x="259" y="104" text-anchor="middle">/api</text>
+      <path class="arrow" d="M385 154 V188" marker-end="url(#a1)"/>
+      <path class="arrow" d="M385 250 V278" marker-end="url(#a1)"/>
+      <path class="arrow" d="M480 310 H518" marker-end="url(#a1)"/>
+      <path class="arrow" d="M480 220 H518" marker-end="url(#a1)"/>
+      <path class="arrow" d="M290 140 H260 V220 H232" marker-end="url(#a1)"/>
+      <text class="lbl" x="266" y="178">픽 저장</text>
+      <path class="arrow" d="M135 260 V298" marker-end="url(#a1)"/>
+      <text class="lbl" x="145" y="284">빌드</text>
+
+      <path class="arrow" d="M480 112 H698" marker-end="url(#a1)"/>
+      <text class="lbl" x="590" y="104" text-anchor="middle">상품 조회 · 딥링크</text>
+      <path class="arrow" d="M430 190 V170 H676 V232 H698" marker-end="url(#a1)"/>
+      <text class="lbl" x="552" y="162" text-anchor="middle">GPT 호출</text>
+      <path class="arrow" d="M385 340 V408 H820 V276" marker-end="url(#a1)"/>
+      <text class="lbl" x="600" y="400" text-anchor="middle">임베딩 (문서·질문을 벡터로)</text>
+
+      <rect class="zone zone-pub" x="16" y="490" width="928" height="156" rx="12"/>
+      <text class="tz" x="928" y="514" text-anchor="end" style="fill: var(--pub-line)">인터넷 — 방문자용 (API 키 · DB · AI 없음)</text>
+
+      <rect class="box pub" x="260" y="540" width="230" height="84" rx="10"/>
+      <text class="tb" x="375" y="568" text-anchor="middle">Netlify 정적 호스팅</text>
+      <text class="ts" x="375" y="588" text-anchor="middle">서버 없이 파일만 제공</text>
+      <text class="ts" x="375" y="606" text-anchor="middle">index.html + topics.json</text>
+
+      <rect class="box pub" x="570" y="540" width="130" height="84" rx="10"/>
+      <text class="tb" x="635" y="574" text-anchor="middle">방문자</text>
+      <text class="ts" x="635" y="594" text-anchor="middle">휴대폰 · 브라우저</text>
+
+      <rect class="box ext" x="780" y="540" width="150" height="84" rx="10"/>
+      <text class="tb" x="855" y="570" text-anchor="middle">쿠팡 상품 페이지</text>
+      <text class="ts" x="855" y="590" text-anchor="middle">내 파트너스 링크로</text>
+      <text class="ts" x="855" y="608" text-anchor="middle">이동 → 구매 시 수익</text>
+
+      <path class="arrow" d="M135 380 V582 H258" marker-end="url(#a1)"/>
+      <text class="lbl" x="146" y="572">zip 업로드</text>
+      <path class="arrow" d="M570 582 H492" marker-end="url(#a1)"/>
+      <text class="lbl" x="531" y="574" text-anchor="middle">접속</text>
+      <path class="arrow" d="M700 582 H778" marker-end="url(#a1)"/>
+      <text class="lbl" x="739" y="574" text-anchor="middle">상품 클릭</text>
+    </svg>
+    </div>
+    <figcaption>관리 도구는 내 컴퓨터에서만 돌고(위), 방문자가 보는 쪽(아래)은 빌드된 파일뿐이라 API 키와 DB가 밖으로 나가지 않는다.</figcaption>
+  </figure>
+
+  <h2>2. 코드 계층: 위에서 아래로만 호출</h2>
+  <figure>
+    <div class="scroll">
+    <svg viewBox="0 0 960 424" role="img" aria-label="api, agent, services와 tools, rag, models와 repository의 다섯 계층이 위에서 아래로 호출되고, 오른쪽에 코드와 AI의 역할 분담 원칙이 있다">
+      <defs>
+        <marker id="b1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker>
+      </defs>
+
+      <rect class="box main" x="30" y="24" width="640" height="56" rx="10"/>
+      <text class="tb" x="48" y="48">app/api</text>
+      <text class="ts" x="48" y="67">agent · tools · content · knowledge · public · topics (FastAPI 라우터)</text>
+
+      <rect class="box" x="30" y="100" width="640" height="56" rx="10"/>
+      <text class="tb" x="48" y="124">app/agent</text>
+      <text class="ts" x="48" y="143">graph (LangGraph) · tools (AI용 도구) · prompts · tracing (실행 기록)</text>
+
+      <rect class="box" x="30" y="176" width="640" height="56" rx="10"/>
+      <text class="tb" x="48" y="200">app/services · app/tools</text>
+      <text class="ts" x="48" y="219">coupang_service (+ HMAC 서명) · content_service · topic_service</text>
+
+      <rect class="box" x="30" y="252" width="640" height="56" rx="10"/>
+      <text class="tb" x="48" y="276">app/rag</text>
+      <text class="ts" x="48" y="295">loader → splitter → embeddings → store → retriever</text>
+
+      <rect class="box" x="30" y="328" width="640" height="56" rx="10"/>
+      <text class="tb" x="48" y="352">app/models · app/repository</text>
+      <text class="ts" x="48" y="371">SQLAlchemy 테이블 (지식 청크 · 세션 · 도구 로그) · 저장/조회</text>
+
+      <path class="arrow" d="M350 80 V98" marker-end="url(#b1)"/>
+      <path class="arrow" d="M350 156 V174" marker-end="url(#b1)"/>
+      <path class="arrow" d="M350 232 V250" marker-end="url(#b1)"/>
+      <path class="arrow" d="M350 308 V326" marker-end="url(#b1)"/>
+
+      <rect class="box dash" x="700" y="24" width="236" height="376" rx="10"/>
+      <text class="tb" x="718" y="52">설계 원칙</text>
+      <text class="t" x="718" y="84">코드가 하는 일</text>
+      <text class="ts" x="718" y="104">· 계산 · 검증 · 호출 제한</text>
+      <text class="ts" x="718" y="122">· 고지 문구 · 링크 붙이기</text>
+      <text class="ts" x="718" y="140">· 수치 · 클릭 유도 문장 검사</text>
+      <text class="t" x="718" y="176">AI가 하는 일</text>
+      <text class="ts" x="718" y="196">· 어떤 도구가 필요한지 판단</text>
+      <text class="ts" x="718" y="214">· 초안 문장 쓰기</text>
+      <text class="t" x="718" y="250">테스트</text>
+      <text class="ts" x="718" y="270">· 도구는 AI 없이 단위 테스트</text>
+      <text class="ts" x="718" y="288">· AI와 DB는 가짜(fake)로 대체</text>
+      <text class="ts" x="718" y="306">· 현재 pytest 49개</text>
+      <text class="t" x="718" y="342">실패 처리</text>
+      <text class="ts" x="718" y="362">· 도구가 실패하면 그대로 알리고</text>
+      <text class="ts" x="718" y="378">  없는 데이터를 지어내지 않음</text>
+    </svg>
+    </div>
+    <figcaption>위 계층이 아래 계층만 부르는 구조라, 쿠팡 API나 DB를 바꿔도 화면과 라우터는 건드리지 않는다.</figcaption>
+  </figure>
+
+  <h2>3. 두 가지 AI 사용법: Agent와 고정 파이프라인</h2>
+  <figure>
+    <div class="scroll">
+    <svg viewBox="0 0 960 440" role="img" aria-label="위쪽은 GPT가 도구 호출을 반복하며 답을 만드는 Agent 흐름, 아래쪽은 지식 검색, GPT 한 번, 코드 후처리 순서로 고정된 콘텐츠 초안 흐름">
+      <defs>
+        <marker id="c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker>
+      </defs>
+
+      <rect class="zone" x="16" y="12" width="928" height="200" rx="12"/>
+      <text class="tz" x="32" y="36">A. Agent — GPT가 다음 행동을 스스로 결정 (자유 질문)</text>
+
+      <rect class="box" x="32" y="76" width="120" height="56" rx="10"/>
+      <text class="tb" x="92" y="109" text-anchor="middle">사용자 질문</text>
+
+      <rect class="box main" x="200" y="64" width="170" height="64" rx="10"/>
+      <text class="tb" x="285" y="92" text-anchor="middle">agent 노드</text>
+      <text class="ts" x="285" y="112" text-anchor="middle">GPT가 판단</text>
+
+      <rect class="box main" x="450" y="64" width="170" height="64" rx="10"/>
+      <text class="tb" x="535" y="92" text-anchor="middle">tools 노드</text>
+      <text class="ts" x="535" y="112" text-anchor="middle">도구 실행 · 시간 기록</text>
+
+      <rect class="box" x="200" y="152" width="170" height="44" rx="10"/>
+      <text class="tb" x="285" y="179" text-anchor="middle">최종 답변 + DB 기록</text>
+
+      <rect class="box dash" x="660" y="40" width="270" height="156" rx="10"/>
+      <text class="tb" x="676" y="64">GPT가 고를 수 있는 도구</text>
+      <text class="ts" x="676" y="88">· 카테고리 베스트 조회</text>
+      <text class="ts" x="676" y="108">· 키워드 상품 검색 (10개)</text>
+      <text class="ts" x="676" y="128">· 딥링크 생성</text>
+      <text class="ts" x="676" y="148">· 지식 검색 (RAG)</text>
+      <text class="ts" x="676" y="168">· 실적 조회: 쿠팡 문서 확인 후 연결 예정</text>
+
+      <path class="arrow" d="M152 104 H198" marker-end="url(#c1)"/>
+      <path class="arrow" d="M370 82 H448" marker-end="url(#c1)"/>
+      <text class="lbl" x="409" y="74" text-anchor="middle">필요하면</text>
+      <path class="arrow" d="M448 110 H372" marker-end="url(#c1)"/>
+      <text class="lbl" x="409" y="126" text-anchor="middle">결과</text>
+      <path class="arrow" d="M285 128 V150" marker-end="url(#c1)"/>
+      <text class="lbl" x="293" y="144">충분하면</text>
+      <path class="arrow" d="M620 96 H658"/>
+
+      <rect class="zone" x="16" y="232" width="928" height="196" rx="12"/>
+      <text class="tz" x="32" y="256">B. 콘텐츠 초안 — 순서가 정해진 파이프라인 (AI는 글쓰기에만)</text>
+
+      <rect class="box" x="32" y="300" width="140" height="64" rx="10"/>
+      <text class="tb" x="102" y="327" text-anchor="middle">상품 + 내 메모</text>
+      <text class="ts" x="102" y="347" text-anchor="middle">플랫폼 · 스타일</text>
+
+      <rect class="box" x="212" y="300" width="160" height="64" rx="10"/>
+      <text class="tb" x="292" y="327" text-anchor="middle">지식 검색 (RAG)</text>
+      <text class="ts" x="292" y="347" text-anchor="middle">글쓰기 기준 문서</text>
+
+      <rect class="box main" x="412" y="300" width="150" height="64" rx="10"/>
+      <text class="tb" x="487" y="327" text-anchor="middle">GPT 1회 호출</text>
+      <text class="ts" x="487" y="347" text-anchor="middle">초안 작성</text>
+
+      <rect class="box pub" x="602" y="288" width="210" height="88" rx="10"/>
+      <text class="tb" x="707" y="312" text-anchor="middle">코드가 마무리</text>
+      <text class="ts" x="707" y="332" text-anchor="middle">고지 문구 · 링크 · 체크리스트</text>
+      <text class="ts" x="707" y="350" text-anchor="middle">없는 수치 · 클릭 유도 경고</text>
+
+      <rect class="box" x="852" y="300" width="80" height="64" rx="10"/>
+      <text class="tb" x="892" y="337" text-anchor="middle">초안</text>
+
+      <path class="arrow" d="M172 332 H210" marker-end="url(#c1)"/>
+      <path class="arrow" d="M372 332 H410" marker-end="url(#c1)"/>
+      <path class="arrow" d="M562 332 H600" marker-end="url(#c1)"/>
+      <path class="arrow" d="M812 332 H850" marker-end="url(#c1)"/>
+
+      <text class="ts" x="480" y="410" text-anchor="middle">순서가 매번 같은 일은 일반 코드로(저렴하고 예측 가능), 무엇을 할지 모르는 질문만 Agent로.</text>
+    </svg>
+    </div>
+    <figcaption>같은 GPT라도 Agent는 "무엇을 할지"를 맡기고, 초안 파이프라인은 "글쓰기"만 맡긴다. 고지 문구는 어느 쪽에서도 AI가 아닌 코드가 붙인다.</figcaption>
+  </figure>
+
+</main>
+</body>
+</html>

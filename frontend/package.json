@@ -1,0 +1,19 @@
+{
+  "name": "affiliate-growth-agent-ui",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:public": "vite build --config vite.public.config.js",
+    "build:static": "vite build --config vite.public.config.js --mode static && node scripts/make-static.mjs"
+  },
+  "dependencies": {
+    "vue": "^3.5.47"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.1",
+    "vite": "^8.4.1"
+  }
+}
